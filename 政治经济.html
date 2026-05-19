@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>建设现代化人民城市的“三重”逻辑 | 政治经济学课件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: #f0f2f5;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* 幻灯片容器 */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem 3rem;
+            background: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            scrollbar-width: thin;
+        }
+
+        /* 滚动条美化 */
+        .slide::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #e9ecef;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #adb5bd;
+            border-radius: 8px;
+        }
+
+        /* 内容样式 */
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 6px solid #2a5298;
+            padding-left: 1rem;
+            margin: 1.5rem 0 1rem 0;
+            color: #1e2a3a;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #2c3e66;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4a627a;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 0.75rem;
+        }
+
+        .card-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.7rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2ff;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: #fef9e3;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .quote {
+            font-style: italic;
+            background: #f1f5f9;
+            padding: 1rem;
+            border-left: 4px solid #2a5298;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        button {
+            background: #1e3c72;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0f2b4f;
+            transform: scale(1.02);
+        }
+
+        .page-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        @media (max-width: 700px) {
+            .slide {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .card-grid {
+                flex-direction: column;
+            }
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <div class="slides-wrapper" id="slidesWrapper">
+        <!-- 幻灯片依次排列，每张slide都设置position绝对定位，通过transform移动 -->
+        <div class="slide" id="slide1">
+            <div style="display: flex; flex-direction: column; justify-content: center; min-height: 100%;">
+                <h1>建设现代化人民城市的<br>“三重”逻辑</h1>
+                <div class="subtitle">历史逻辑 · 理论逻辑 · 现实逻辑</div>
+                <p style="font-size: 1.2rem; margin-top: 1rem;"><strong>政治经济学课程汇报</strong></p>
+                <p>山东大学经济学院 大一学生</p>
+                <p>2026年5月</p>
+                <footer>基于姚毓春等《建设现代化人民城市的“三重”逻辑》</footer>
+            </div>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h2>一、引言：为什么要研究“现代化人民城市”？</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <strong>📊 城镇化巨变</strong><br>
+                    1949年城镇化率 10.64%<br>
+                    → 2024年 <span class="highlight">67%</span><br>
+                    城镇人口超9.4亿
+                </div>
+                <div class="card">
+                    <strong>🔄 发展转型</strong><br>
+                    从“规模扩张”<br>
+                    转向“质量提升”
+                </div>
+                <div class="card">
+                    <strong>🎯 核心命题</strong><br>
+                    城市为谁建？依靠谁？<br>
+                    建设什么样的城市？
+                </div>
+            </div>
+            <div class="quote">
+                <strong>目标：</strong> 建设 <span class="highlight">创新、宜居、美丽、韧性、文明、智慧</span> 的现代化人民城市。<br>
+                2025年中央城市工作会议明确提出“现代化人民城市”新航标。
+            </div>
+        </div>
+
+        <div class="slide" id="slide3">
+            <h2>“三重”逻辑总体框架</h2>
+            <div style="display: flex; justify-content: center; margin: 2rem 0;">
+                <div style="background: #eef2ff; border-radius: 2rem; padding: 1.2rem 2rem; text-align: center;">
+                    <span style="font-size: 1.8rem;">🏛️ 历史逻辑</span> &nbsp;+&nbsp; 
+                    <span style="font-size: 1.8rem;">📖 理论逻辑</span> &nbsp;+&nbsp;
+                    <span style="font-size: 1.8rem;">🌍 现实逻辑</span><br>
+                    <span style="font-size: 1.3rem;">= 现代化人民城市</span>
+                </div>
+            </div>
+            <ul style="font-size: 1.1rem; line-height: 1.6;">
+                <li><strong>历史逻辑</strong>：城市发展阶段的演进脉络（生产城市→加速城镇化→高质量发展）</li>
+                <li><strong>理论逻辑</strong>：价值旨归+经济范式转换+城市文明新形态</li>
+                <li><strong>现实逻辑</strong>：破解区域不平衡、公共服务短板、治理难题</li>
+            </ul>
+            <div class="quote">三者统一，构成中国特色城市现代化新道路。</div>
+        </div>
+
+        <div class="slide" id="slide4">
+            <h2>历史逻辑（一）——三大发展阶段</h2>
+            <table>
+                <thead>
+                    <tr><th>时期</th><th>特征</th><th>代表城市</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1949–1978</td><td>工业化导向的“生产城市”</td><td>大庆、攀枝花、兰州</td></tr>
+                    <tr><td>1978–2012</td><td>工业化和城镇化加速发展，现代城市格局形成</td><td>深圳、浦东、长三角</td></tr>
+                    <tr><td>2012–至今</td><td>高质量发展，“人民城市”理念成熟</td><td>上海、北京、广州</td></tr>
+                </tbody>
+            </table>
+            <p>2025年中央城市工作会议进一步提出“一个优化、六个建设”，推动城市从增量扩张转向存量提质。</p>
+        </div>
+
+        <div class="slide" id="slide5">
+            <h2>历史逻辑（二）——中西方城市发展对比</h2>
+            <table>
+                <thead><tr><th>维度</th><th>中国</th><th>西方</th></tr></thead>
+                <tbody>
+                    <tr><td>动力机制</td><td>国家战略 + 规划引导</td><td>市场机制 + 资本逻辑</td></tr>
+                    <tr><td>空间格局</td><td>多层级、网络化、集约高效</td><td>扩散式、低密度、郊区化</td></tr>
+                    <tr><td>城乡关系</td><td>制度调控，主动推动城乡融合</td><td>市场主导，空间分异与阶层隔离</td></tr>
+                    <tr><td>治理模式</td><td>政府主导 + 多元共治</td><td>多元博弈 + 被动修补</td></tr>
+                </tbody>
+            </table>
+            <div class="quote">中国走出了一条与西方资本逻辑截然不同的“人民至上”城市发展道路。</div>
+        </div>
+
+        <div class="slide" id="slide6">
+            <h2>理论逻辑（一）——三大统一</h2>
+            <div class="card-grid">
+                <div class="card"><strong>❤️ 坚持人民立场</strong><br>城市为人民建，人民是主体<br>超越资本逻辑，回归人本属性</div>
+                <div class="card"><strong>⚙️ 转变经济范式</strong><br>从要素/投资驱动 → 创新驱动<br>培育新质生产力，建设创新城市</div>
+                <div class="card"><strong>🏙️ 创造城市文明新形态</strong><br>从“文明城市”外在创建 → “城市文明”内在跃升<br>文化传承+道德建设+人文关怀</div>
+            </div>
+            <p>习近平总书记强调：“城市的核心是人”。以人民为中心，将人的全面发展置于最高价值目标。</p>
+        </div>
+
+        <div class="slide" id="slide7">
+            <h2>理论逻辑（二）——城市文明的跃迁</h2>
+            <div class="quote">“城市不仅是经济的集聚地，更是文明的孕育场。”</div>
+            <ul>
+                <li><strong>传统城市</strong>：资本中心、效率优先，导致贫富分化、空间分裂</li>
+                <li><strong>现代化人民城市</strong>：<span class="highlight">人民为本 · 发展为器 · 共享为旨</span></li>
+                <li><strong>全球意义</strong>：为人类城市文明提供“中国方案”，实现效率与公平、发展与保护、科技与人文的有机统一。</li>
+            </ul>
+            <p>从古代神权城市、工业资本城市到人民城市——标志着城市文明形态的历史性进步。</p>
+        </div>
+
+        <div class="slide" id="slide8">
+            <h2>现实逻辑（一）——三大着力点</h2>
+            <table>
+                <thead><tr><th>核心问题</th><th>战略对策</th></tr></thead>
+                <tbody>
+                    <tr><td>区域发展不平衡</td><td>优化城市体系：城市群 + 县域城镇化</td></tr>
+                    <tr><td>公共服务不足、环境短板</td><td>建设美丽宜居城市，推进“人的城镇化”</td></tr>
+                    <tr><td>城市治理复杂、韧性不足</td><td>打造智慧韧性城市，提升现代化治理能力</td></tr>
+                </tbody>
+            </table>
+            <p>依据诺瑟姆曲线，中国城镇化率已接近70%，进入高质量发展关键期，必须系统回应人民对美好生活的期待。</p>
+        </div>
+
+        <div class="slide" id="slide9">
+            <h2>现实逻辑（二）——具体路径</h2>
+            <ul style="font-size: 1rem; margin-bottom: 1rem;">
+                <li><strong>🏙️ 优化城市体系</strong>：发展城市群、都市圈；以县城为重要载体，推进“半城市化”人口落地。</li>
+                <li><strong>🌿 建设美丽宜居城市</strong>：深化户籍制度改革，基本公共服务“随人走”；推动产业绿色转型，污染防治攻坚。</li>
+                <li><strong>⚡ 智慧韧性城市</strong>：物联网+AI赋能城市治理；“一网通办”、社区网格化管理；构建空间韧性、工程韧性、管理韧性。</li>
+            </ul>
+            <div class="quote">北京、上海已出台韧性城市建设指导意见，中央2024年印发《关于推进新型城市基础设施建设打造韧性城市的意见》。</div>
+        </div>
+
+        <div class="slide" id="slide10">
+            <h2>结语：三重逻辑的统一</h2>
+            <div style="background: #e9f0fc; border-radius: 20px; padding: 1.6rem; margin: 1rem 0;">
+                <p style="font-size: 1.2rem;">✅ <strong>历史逻辑</strong> 奠基，形成中国城市发展的独特轨迹</p>
+                <p style="font-size: 1.2rem;">📘 <strong>理论逻辑</strong> 定向，超越资本逻辑，确立人民城市价值观</p>
+                <p style="font-size: 1.2rem;">🔧 <strong>现实逻辑</strong> 破题，系统解决发展不平衡不充分问题</p>
+                <hr style="margin: 1rem 0;">
+                <p><strong>现代化人民城市 = 中国式现代化的重要组成部分，为人类城市文明贡献新范式。</strong></p>
+            </div>
+            <footer>以人民为中心，推动城市治理体系和治理能力现代化，向创新、宜居、美丽、韧性、文明、智慧方向持续演进。</footer>
+        </div>
+
+        <div class="slide" id="slide11">
+            <h2>思考与讨论题</h2>
+            <div class="card-grid">
+                <div class="card">💭 1. 你所在的城市在“现代化人民城市”建设中还缺少什么？如何改进？</div>
+                <div class="card">🌐 2. 中西方城市治理模式差异的根本原因是什么？制度还是文化？</div>
+                <div class="card">🏛️ 3. 如何理解“城市文明”与“文明城市”的区别？请举例说明。</div>
+            </div>
+            <div class="quote">鼓励结合课堂知识，联系家乡或济南本地城市建设实例，深化理解。</div>
+        </div>
+
+        <div class="slide" id="slide12">
+            <h2>主要参考文献</h2>
+            <ul style="margin: 1rem 0 0 1.5rem; line-height: 1.5;">
+                <li>姚毓春，胡家瑜，夏宁. 建设现代化人民城市的“三重”逻辑[J]. 2026.</li>
+                <li>习近平关于城市工作论述摘编. 中央文献出版社，2023.</li>
+                <li>《国家新型城镇化规划（2014—2020年）》；2025年中央城市工作会议精神.</li>
+                <li>陆铭等. 中国的城市化和城市体系调整：基于文献的评论[J]. 世界经济，2011.</li>
+                <li>中共中央办公厅、国务院办公厅《关于推进新型城市基础设施建设打造韧性城市的意见》（2024）.</li>
+            </ul>
+            <footer>感谢聆听，欢迎提问与交流</footer>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button id="prevBtn">◀ 上一页</button>
+        <button id="nextBtn">下一页 ▶</button>
+    </div>
+    <div class="page-indicator" id="pageIndicator">第1页 / 共12页</div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const wrapper = document.getElementById('slidesWrapper');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // 设置每张幻灯片的 left 为索引 * 100%
+    function updateSlidesPosition() {
+        slides.forEach((slide, idx) => {
+            slide.style.left = idx * 100 + '%';
+        });
+        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        document.getElementById('pageIndicator').innerText = `第${currentIndex+1}页 / 共${totalSlides}页`;
+    }
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+        updateSlidesPosition();
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            goToSlide(currentIndex + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            goToSlide(currentIndex - 1);
+        }
+    }
+
+    // 键盘左右箭头控制
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            nextSlide();
+            e.preventDefault();
+        } else if (e.key === 'ArrowLeft') {
+            prevSlide();
+            e.preventDefault();
+        }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    // 初始化布局（响应窗口大小变化时重置left百分比不变，已经通过css的%实现）
+    function init() {
+        updateSlidesPosition();
+    }
+    init();
+
+    // 触摸滑动支持简易（可选）
+    let touchStartX = 0;
+    wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+    });
+    wrapper.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = endX - touchStartX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) prevSlide();
+            else nextSlide();
+        }
+    });
+</script>
+</body>
+</html>
